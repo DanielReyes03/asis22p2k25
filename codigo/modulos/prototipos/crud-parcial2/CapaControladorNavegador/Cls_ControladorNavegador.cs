@@ -15,6 +15,8 @@ namespace Capa_Controlador_Navegador
     public class Cls_ControladorNavegador
     {
         Cls_SentenciasMYSQL sentencias = new Cls_SentenciasMYSQL();
+        CapaControlador_Seguridad.Controlador bitacora = new CapaControlador_Seguridad.Controlador();
+
         private Cls_DAOGenerico dao = new Cls_DAOGenerico();
 
         // ---------------------VALIDANDO ALIAS-----------------------------------------
@@ -153,6 +155,8 @@ namespace Capa_Controlador_Navegador
         public void Insertar_Datos(Control contenedor, string[] SAlias)
         {
             string[] SValores = new string[SAlias.Length - 1];
+            
+     
 
             Cls_DAOGenerico dao = new Cls_DAOGenerico();
             try
@@ -177,6 +181,7 @@ namespace Capa_Controlador_Navegador
                 dao.InsertarDatos(SAlias, SValores);
 
                 MessageBox.Show("Datos insertados correctamente.");
+                bitacora.RegistrarAccion(635, 2, "CREACION_DATOS", true);
             }
             catch (Exception ex)
             {
@@ -195,6 +200,8 @@ namespace Capa_Controlador_Navegador
         {
             Cls_DAOGenerico dao = new Cls_DAOGenerico();
 
+            
+
             try
             {
                 ComboBox CboPK = contenedor.Controls
@@ -210,6 +217,7 @@ namespace Capa_Controlador_Navegador
                 object pkValor = CboPK.Text;
 
                 dao.EliminarDatos(SAlias, pkValor); // llamada directa al DAO
+                bitacora.RegistrarAccion(635, 2, "ELIMINAR_DATOS", true);
                 MessageBox.Show("Registro eliminado correctamente.");
             }
             catch (Exception ex)
@@ -252,6 +260,7 @@ namespace Capa_Controlador_Navegador
             {
                 Cls_DAOGenerico dao = new Cls_DAOGenerico();
                 dao.ActualizarDatos(SAlias, SValores, pkValor);
+                bitacora.RegistrarAccion(635, 2, "ACTUALIZAR_DATOS", true);
                 MessageBox.Show("Registro actualizado correctamente.");
             }
             catch (Exception ex)
