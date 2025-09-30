@@ -204,8 +204,8 @@ namespace Capa_Vista_Navegador
 
         private void Btn_imprimir_Click_1(object sender, EventArgs e)
         {
-           // Reportes rpt = new Reportes();
-            //rpt.reporteAplicacion(IPkId_Aplicacion);
+            ReporteForm reporte = new ReporteForm();
+            reporte.ShowDialog();
         }
         
         private void Btn_refrescar_Click(object sender, EventArgs e)
